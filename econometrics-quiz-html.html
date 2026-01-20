@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Econometrics Quiz</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const EconometricsQuiz = () => {
+            const questions = [
+                {
+                    question: "1) In the multiple regression model, the adjusted R2, R̄2",
+                    options: [
+                        "cannot be negative.",
+                        "will never be greater than the regression R2.",
+                        "equals the square of the correlation coefficient r.",
+                        "cannot decrease when an additional explanatory variable is added."
+                    ],
+                    correct: 0
+                },
+                {
+                    question: "2) Under multicollinearity,",
+                    options: [
+                        "the OLS estimator cannot be computed.",
+                        "two or more of the regressors are highly correlated.",
+                        "the OLS estimator is biased even in samples of n > 100.",
+                        "the error terms are highly, but not perfectly, correlated."
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "3) When there are omitted variables in the regression, which are determinants of the dependent variable, then",
+                    options: [
+                        "you cannot measure the effect of the omitted variable, but the estimator of your included variable(s) is (are) unaffected.",
+                        "this has no effect on the estimator of your included variable because the other variable is not included.",
+                        "this will always bias the OLS estimator of the included variable.",
+                        "the OLS estimator is biased if the omitted variable is correlated with the included variable."
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "4) Imagine you regressed earnings of individuals on a constant, a binary variable ('Male') which takes on the value 1 for males and is 0 otherwise, and another binary variable ('Female') which takes on the value 1 for females and is 0 otherwise. Because females typically earn less than males, you would expect",
+                    options: [
+                        "the coefficient for Male to have a positive sign, and for Female a negative sign.",
+                        "both coefficients to be the same distance from the origin, one above and the other below.",
+                        "none of the OLS estimators to exist because there is perfect multicollinearity.",
+                        "this to yield a difference in means statistic."
+                    ],
+                    correct: 2
+                },
+                {
+                    question: "5) When you have an omitted variable problem, the assumption that E(ui|Xi) = 0 is violated. This implies that",
+                    options: [
+                        "the sum of the residuals is no longer zero.",
+                        "there is another estimator called weighted least squares, which is BLUE.",
+                        "the sum of the residuals times Xi is no longer zero.",
+                        "the OLS estimator is no longer consistent."
+                    ],
+                    correct: 3
+                },
+                {
+                    question: "6) If you had a two regressor regression model, then omitting one variable which is relevant",
+                    options: [
+                        "will have no effect on the coefficient of the included variable if the correlation between the excluded and the included variable is negative.",
+                        "will always bias the coefficient of the included variable upwards.",
+                        "can result in a negative value for the coefficient of the included variable, even though the coefficient will have a significant positive effect on Y if the omitted variable were included.",
+                        "makes the sum of the product between the included variable and the residuals different from 0."
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "7) The intercept in the multiple regression model",
+                    options: [
+                        "should be excluded if one explanatory variable has negative values.",
+                        "determines the height of the regression line.",
+                        "should be excluded because the regression function does not go through the origin.",
+                        "is statistically significant if it is larger than 1.96."
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "8) In the multiple regression model, the least squares estimator is derived by",
+                    options: [
+                        "minimizing the sum of squared prediction mistakes.",
+                        "setting the sum of squared errors equal to zero.",
+                        "minimizing the absolute difference in residuals.",
+                        "forcing the smallest distance between the actual and fitted values."
+                    ],
+                    correct: 0
+                },
+                {
+                    question: "9) The Fixed Effects regression model",
+                    options: [
+                        "has n different intercepts.",
+                        "has slope coefficients are allowed to differ across entities, but the intercept is 'fixed' (remains unchanged).",
+                        "has 'fixed' (repaired) the effect of heteroskedasticity.",
+                        "in a log-log model may include logs of the binary variables, which control for the fixed effects."
+                    ],
+                    correct: 0
+                },
+                {
+                    question: "10) In the Fixed Effects regression model, you should exclude one of the binary variables for the entities when an intercept is present in the equation",
+                    options: [
+                        "because one of the entities is always excluded.",
+                        "because there are already too many coefficients to estimate.",
+                        "to allow for some changes in the entities over time.",
+                        "to avoid perfect multicollinearity."
+                    ],
+                    correct: 3
+                },
+                {
+                    question: "11) In the Fixed Effects regression model, using (n − 1) binary variables for the entities, the coefficient of the binary variable indicates",
+                    options: [
+                        "the level of the fixed effect of the ith entity.",
+                        "will be either 0 or 1.",
+                        "the difference in fixed effects between the ith and the first entity.",
+                        "the response in the dependent variable as a result of a one-change in the binary variable."
+                    ],
+                    correct: 2
+                },
+                {
+                    question: "12) cov(uit, uis|Xit, Xis)= 0 for t ≠ s means that",
+                    options: [
+                        "there is no perfect multicollinearity in the errors.",
+                        "division of errors by regressors in different time periods is always zero.",
+                        "there is no correlation over time in the residuals.",
+                        "conditional on the regressors, the errors are uncorrelated over time."
+                    ],
+                    correct: 3
+                },
+                {
+                    question: "13) The following linear hypothesis can be tested using the F-test with the exception of",
+                    options: [
+                        "θ2 = 1 and θ3= θ4/δ5.",
+                        "θ2 =0.",
+                        "θ1 + θ2 = 1 and δ3 = −2δ4.",
+                        "θ0 = θ1 and θ1 = 0."
+                    ],
+                    correct: 2
+                },
+                {
+                    question: "14) The formula for the standard error of the regression coefficient, when moving from one explanatory variable to two explanatory variables,",
+                    options: [
+                        "stays the same.",
+                        "changes, unless the second explanatory variable is a binary variable.",
+                        "changes.",
+                        "changes, unless you test for a null hypothesis that the addition regression coefficient is zero."
+                    ],
+                    correct: 2
+                },
+                {
+                    question: "15) In the multiple regression model, the t-statistic for testing that the slope is significantly different from zero is calculated",
+                    options: [
+                        "by dividing the estimate by its standard error.",
+                        "from the square root of the F-statistic.",
+                        "by multiplying the p-value by 1.96.",
+                        "using the adjusted R2 and the confidence interval."
+                    ],
+                    correct: 0
+                },
+                {
+                    question: "16) The following are all least squares assumptions with the exception of:",
+                    options: [
+                        "The conditional distribution of ui given Xi has a mean of zero.",
+                        "The explanatory variable in regression model is normally distributed.",
+                        "(Xi, Yi), i = 1,..., n are independently and identically distributed.",
+                        "Large outliers are unlikely."
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "17) The reason why estimators have a sampling distribution is that",
+                    options: [
+                        "economics is not a precise science.",
+                        "individuals respond differently to incentives.",
+                        "in real life you typically get to sample many times.",
+                        "the values of the explanatory variable and the error term differ across samples."
+                    ],
+                    correct: 2
+                },
+                {
+                    question: "18) The rule-of-thumb for checking for weak instruments is as follows: for the case of a single endogenous regressor,",
+                    options: [
+                        "a first stage F must be statistically significant to indicate a strong instrument.",
+                        "a first stage F > 1.96 indicates that the instruments are weak.",
+                        "the t-statistic on each of the instruments in the first stage must exceed at least 1.64.",
+                        "a first stage F < 10 indicates that the instruments are weak."
+                    ],
+                    correct: 3
+                },
+                {
+                    question: "19) The J-statistic",
+                    options: [
+                        "tells you if the instruments are exogenous.",
+                        "provides you with a test of the hypothesis that the instruments are exogenous for the case of exact identification.",
+                        "is distributed χ²m-k, where m-k is the degree of overidentification."
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "20) In the case of the simple regression model Yi = β0 + β1Xi + ui, i = 1, ..., n, when X and u are correlated, then",
+                    options: [
+                        "the OLS estimator is biased in small samples only.",
+                        "OLS and TSLS produce the same estimate.",
+                        "X is exogenous.",
+                        "the OLS estimator is inconsistent."
+                    ],
+                    correct: 3
+                }
+            ];
+
+            const [currentQuestion, setCurrentQuestion] = useState(0);
+            const [selectedAnswer, setSelectedAnswer] = useState(null);
+            const [showResult, setShowResult] = useState(false);
+            const [score, setScore] = useState({ correct: 0, incorrect: 0 });
+            const [isFinished, setIsFinished] = useState(false);
+
+            const handleAnswer = (index) => {
+                if (showResult) return;
+                
+                setSelectedAnswer(index);
+                setShowResult(true);
+                
+                if (index === questions[currentQuestion].correct) {
+                    setScore(prev => ({ ...prev, correct: prev.correct + 1 }));
+                } else {
+                    setScore(prev => ({ ...prev, incorrect: prev.incorrect + 1 }));
+                }
+            };
+
+            const nextQuestion = () => {
+                if (currentQuestion < questions.length - 1) {
+                    setCurrentQuestion(prev => prev + 1);
+                    setSelectedAnswer(null);
+                    setShowResult(false);
+                } else {
+                    setIsFinished(true);
+                }
+            };
+
+            const resetQuiz = () => {
+                setCurrentQuestion(0);
+                setSelectedAnswer(null);
+                setShowResult(false);
+                setScore({ correct: 0, incorrect: 0 });
+                setIsFinished(false);
+            };
+
+            if (isFinished) {
+                const percentage = Math.round((score.correct / questions.length) * 100);
+                return (
+                    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 flex items-center justify-center">
+                        <div className="bg-white rounded-2xl shadow-xl p-8 max-w-md w-full text-center">
+                            <h2 className="text-3xl font-bold text-gray-800 mb-6">Тест завершен! 🎉</h2>
+                            
+                            <div className="mb-8">
+                                <div className="text-6xl font-bold text-indigo-600 mb-2">{percentage}%</div>
+                                <div className="text-gray-600 text-lg mb-6">Ваш результат</div>
+                                
+                                <div className="flex justify-around mb-6">
+                                    <div className="text-center">
+                                        <div className="text-3xl font-bold text-green-600">{score.correct}</div>
+                                        <div className="text-sm text-gray-600">Правильно</div>
+                                    </div>
+                                    <div className="text-center">
+                                        <div className="text-3xl font-bold text-red-600">{score.incorrect}</div>
+                                        <div className="text-sm text-gray-600">Неправильно</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button
+                                onClick={resetQuiz}
+                                className="flex items-center justify-center gap-2 bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition-colors w-full font-semibold"
+                            >
+                                🔄 Начать заново
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+                    <div className="max-w-3xl mx-auto pt-8">
+                        <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
+                            <h1 className="text-2xl font-bold text-gray-800 mb-4">Advanced Econometrics Quiz</h1>
+                            
+                            <div className="flex justify-between items-center">
+                                <div className="text-sm text-gray-600">
+                                    Вопрос {currentQuestion + 1} из {questions.length}
+                                </div>
+                                
+                                <div className="flex gap-4">
+                                    <div className="flex items-center gap-2">
+                                        <span className="text-green-600">✓</span>
+                                        <span className="font-semibold text-green-600">{score.correct}</span>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <span className="text-red-600">✗</span>
+                                        <span className="font-semibold text-red-600">{score.incorrect}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className="mt-4 bg-gray-200 rounded-full h-2">
+                                <div 
+                                    className="bg-indigo-600 h-2 rounded-full transition-all duration-300"
+                                    style={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }}
+                                />
+                            </div>
+                        </div>
+
+                        <div className="bg-white rounded-2xl shadow-lg p-8">
+                            <h2 className="text-xl font-semibold text-gray-800 mb-6">
+                                {questions[currentQuestion].question}
+                            </h2>
+
+                            <div className="space-y-3">
+                                {questions[currentQuestion].options.map((option, index) => {
+                                    const isCorrect = index === questions[currentQuestion].correct;
+                                    const isSelected = index === selectedAnswer;
+                                    
+                                    let buttonClass = "w-full text-left p-4 rounded-lg border-2 transition-all ";
+                                    
+                                    if (!showResult) {
+                                        buttonClass += "border-gray-200 hover:border-indigo-400 hover:bg-indigo-50 cursor-pointer";
+                                    } else {
+                                        if (isCorrect) {
+                                            buttonClass += "border-green-500 bg-green-50";
+                                        } else if (isSelected && !isCorrect) {
+                                            buttonClass += "border-red-500 bg-red-50";
+                                        } else {
+                                            buttonClass += "border-gray-200 bg-gray-50 cursor-not-allowed";
+                                        }
+                                    }
+
+                                    return (
+                                        <button
+                                            key={index}
+                                            onClick={() => handleAnswer(index)}
+                                            disabled={showResult}
+                                            className={buttonClass}
+                                        >
+                                            <div className="flex items-center justify-between">
+                                                <div className="flex items-center gap-3">
+                                                    <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center font-semibold text-gray-700">
+                                                        {String.fromCharCode(65 + index)}
+                                                    </div>
+                                                    <span className="text-gray-800">{option}</span>
+                                                </div>
+                                                
+                                                {showResult && isCorrect && (
+                                                    <span className="text-green-600 text-2xl">✓</span>
+                                                )}
+                                                {showResult && isSelected && !isCorrect && (
+                                                    <span className="text-red-600 text-2xl">✗</span>
+                                                )}
+                                            </div>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+
+                            {showResult && (
+                                <div className="mt-6">
+                                    <button
+                                        onClick={nextQuestion}
+                                        className="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition-colors font-semibold"
+                                    >
+                                        {currentQuestion < questions.length - 1 ? 'Следующий вопрос' : 'Завершить тест'}
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<EconometricsQuiz />);
+    </script>
+</body>
+</html>
